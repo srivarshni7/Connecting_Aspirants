@@ -1,0 +1,163 @@
+/* ── Dashboard Header — white, clean ──────────────── */
+.dash-header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: var(--header-height);
+  background: #fff;
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  z-index: 80;
+  transition: left 0.25s ease;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+/* Hamburger (mobile only) */
+.dash-header-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+  margin-right: var(--space-2);
+}
+.dash-header-menu:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+/* Page title area */
+.dash-header-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dash-header-page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+.dash-header-subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.dash-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Icon buttons */
+.dash-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+.dash-icon-btn:hover {
+  background: #F5F3FF;
+  color: var(--color-primary);
+}
+
+/* Avatar */
+.dash-avatar {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: var(--fw-bold);
+  color: #fff; flex-shrink: 0;
+}
+.dash-avatar-lg { width: 40px; height: 40px; font-size: var(--text-sm); }
+
+/* Profile button */
+.dash-profile-wrap { position: relative; }
+.dash-profile-btn {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+  color: var(--color-text-secondary);
+}
+.dash-profile-btn:hover { background: var(--color-surface-raised); }
+
+.dash-profile-info {
+  display: flex; flex-direction: column; text-align: left; line-height: 1.1;
+}
+.dash-profile-name  {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semi);
+  color: var(--color-text-primary);
+}
+.dash-profile-role  {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+/* Dropdown panel */
+.dash-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  min-width: 230px;
+  box-shadow: var(--shadow-lg);
+  z-index: 110;
+}
+.dash-dropdown-user {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+}
+.dash-dropdown-name  {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semi);
+  color: var(--color-text-primary);
+}
+.dash-dropdown-email {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+.dash-dropdown-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  width: 100%; padding: 9px var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm); color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-primary); text-decoration: none;
+}
+.dash-dropdown-item:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+.dash-dropdown-item--danger:hover {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+  .dash-header { left: 0; }
+  .dash-header-menu { display: flex; }
+  .dash-profile-info { display: none; }
+}

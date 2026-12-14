@@ -1,0 +1,36 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# SQLite databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+instance/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+vite_err.txt
+vite_out.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
