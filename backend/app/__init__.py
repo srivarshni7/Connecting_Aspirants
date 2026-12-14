@@ -12,7 +12,30 @@ def create_app(config_class=None):
         config_class = get_config()
     app.config.from_object(config_class)
 
-    # Ensure instance folder exists
+    # ── Vercel writable-path override ────────────────────────────────
+    # Vercel's deployment filesystem (/var/task) is read-only.
+    # The only writable location at runtime is /tmp.
+    # The VERCEL environment variable is set automatically on all
+    # Vercel runtimes; it is never set in local Windows development.
+    # We redirect instance_path and all file-storage paths to /tmp so
+    # the app starts cleanly without touching the read-only filesystem.
+    # NOTE: /tmp on Vercel is ephemeral (not shared between invocations)
+    # and is NOT a production database solution — use a hosted DB for that.
+    if os.getenv('VERCEL'):
+        # Point instance folder to /tmp/instance
+        app.instance_path = '/tmp/instance'
+        # Redirect SQLite database into the writable tmp area.
+        # Only override when DATABASE_URL is not explicitly set to an
+        # external database (Postgres, etc.) in the Vercel env variables.
+        db_url = app.config.get('SQLALCHEMY_DATABASE_URI', '')
+        if db_url.startswith('sqlite:///') and not os.getenv('DATABASE_URL'):
+            app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////tmp/instance/app.db'
+        # Redirect upload/pdf folders into /tmp as well
+        app.config['UPLOAD_FOLDER'] = '/tmp/instance/uploads'
+        app.config['PDF_FOLDER']    = '/tmp/instance/pdfs'
+    # ─────────────────────────────────────────────────────────────────
+
+    # Ensure instance folder exists (now always a writable path)
     os.makedirs(app.instance_path, exist_ok=True)
     os.makedirs(app.config.get('UPLOAD_FOLDER', 'instance/uploads'), exist_ok=True)
     os.makedirs(app.config.get('PDF_FOLDER', 'instance/pdfs'), exist_ok=True)
